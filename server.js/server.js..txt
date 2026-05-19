@@ -1,0 +1,92 @@
+//node server.js — Athlete MindBoost Support Page (Node 24, zero deps)
+import { createServer } from 'node:http';
+
+const PORT = process.env.PORT || 3000;
+const SUPPORT_EMAIL = process.env.SUPPORT_EMAIL || 'braden.no10@yahoo.co.uk';
+const APP_NAME = 'Athlete MindBoost';
+
+const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>${APP_NAME} — Support</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(160deg, #0b1220 0%, #111c33 100%);
+  color: #e8ecf4;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.card {
+  max-width: 640px;
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 36px 32px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+.tag { color: #7fb4ff; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+p { line-height: 1.6; color: #c8d1e0; }
+a.btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 14px 22px;
+  background: #4f8cff;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: transform .15s ease, background .15s ease;
+}
+a.btn:hover { background: #6aa0ff; transform: translateY(-1px); }
+ul { padding-left: 20px; }
+li { margin: 8px 0; color: #c8d1e0; }
+footer { margin-top: 28px; font-size: 13px; color: #8b96aa; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="tag">Support</div>
+  <h1>${APP_NAME}</h1>
+  <p>Need help with the app? We're here for you. Email us and we'll get back within 1–2 business days.</p>
+
+  <a class="btn" href="mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(APP_NAME + ' Support')}">Email Support</a>
+
+  <h3 style="margin-top:28px;">Common topics</h3>
+  <ul>
+    <li>Account &amp; sign-in issues</li>
+    <li>Subscription, billing &amp; restore purchases</li>
+    <li>Mentor selection, journal &amp; progress tracking</li>
+    <li>Bug reports &amp; feature requests</li>
+  </ul>
+
+  <footer>Contact: <a style="color:#7fb4ff" href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></footer>
+</main>
+</body>
+</html>`;
+
+createServer((req, res) => {
+if (req.url === '/healthz') {
+  res.writeHead(200, { 'content-type': 'text/plain' });
+  return res.end('ok');
+}
+if (req.url === '/contact') {
+  res.writeHead(200, { 'content-type': 'application/json' });
+  return res.end(JSON.stringify({ app: APP_NAME, email: SUPPORT_EMAIL }));
+}
+res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+res.end(html);
+}).listen(PORT, () => {
+console.log(`Support site running on http://localhost:${PORT}`);
+});
